@@ -32,8 +32,8 @@ trait ContainerCompositions
             $params = $c->getParameters();
 
             foreach ($params as $param) {
-                if ($param->getClass() !== null) {
-                    if ($dependency = ArrayHelper::remove($config, $param->getClass()->name)) {
+                if (($paramClass = self::getParameterClassName($param)) !== null) {
+                    if ($dependency = ArrayHelper::remove($config, $paramClass)) {
                         $constructorParams[$param->name] = $dependency;
                     }
                 } else {
@@ -54,6 +54,19 @@ trait ContainerCompositions
         $this->_cHolder[$class] = $reflection->newInstanceArgs($constructorParams);
 
         return $this->_cHolder[$class];
+    }
+
+    /**
+     * Class name of the parameter type, null for builtin or missing types.
+     * Replacement for ReflectionParameter::getClass(), deprecated since PHP 8.0.
+     * @param \ReflectionParameter $param
+     * @return string|null
+     */
+    private static function getParameterClassName(\ReflectionParameter $param)
+    {
+        $type = $param->getType();
+
+        return ($type instanceof \ReflectionNamedType && !$type->isBuiltin()) ? $type->getName() : null;
     }
 
 

@@ -19,7 +19,7 @@ class ProcessException extends \yii\base\Exception
      * @param int $message
      * @param \Throwable|null $previous
      */
-    public function __construct(BaseProcess $process, $message, \Throwable $previous = null)
+    public function __construct(BaseProcess $process, $message, ?\Throwable $previous = null)
     {
         $process->addError($message);
         $this->process = $process;

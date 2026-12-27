@@ -24,7 +24,7 @@ class DeletedMarker extends Behavior implements DeletedMarkerInterface
      * @param callable $onMatch
      * @param callable $onUpdateGroup
      */
-    public function deleteMarkedRelation(array $relations, callable $onMatch = null, callable $onUpdateGroup = null)
+    public function deleteMarkedRelation(array $relations, ?callable $onMatch = null, ?callable $onUpdateGroup = null)
     {
         foreach ($relations as $relation) {
 
@@ -56,7 +56,7 @@ class DeletedMarker extends Behavior implements DeletedMarkerInterface
      * @param callable|null $onMatch
      * @param callable|null $onUpdateGroup
      */
-    public function deleteMarked(array $models, callable $onMatch = null, callable $onUpdateGroup = null)
+    public function deleteMarked(array $models, ?callable $onMatch = null, ?callable $onUpdateGroup = null)
     {
         $count = count($models);
         foreach ($models as $index => $model) {
@@ -81,7 +81,7 @@ class DeletedMarker extends Behavior implements DeletedMarkerInterface
      * @param array|null $search
      * @return int
      */
-    public function markDeleted(array $items, array $search = null)
+    public function markDeleted(array $items, ?array $search = null)
     {
         $count = 0;
         if (isset($search)) {

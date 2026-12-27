@@ -48,7 +48,7 @@ class ReflectionHelper
      * @return array
      * @throws \ReflectionException
      */
-    public static function classInfo($file, array $info = null)
+    public static function classInfo($file, ?array $info = null)
     {
         if (!isset($info)) {
             self::initClassInfo($file, $info);
